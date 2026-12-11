@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-label="Camadas de crença do aboio: dogma, axioma, teorema, hipótese, evidência e suposição">
+  <rect width="1000" height="470" rx="18" fill="#11161f"/>
+  <text x="40" y="52" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#f3ead8">Camadas de crença</text>
+  <text x="40" y="80" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8f9bb0">do mais rígido (topo) ao mais solto (base) · quem muda · o que acontece se falhar</text>
+
+  <g font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+    <!-- pirâmide -->
+    <polygon points="300,110 360,110 390,165 270,165" fill="#b4473a"/>
+    <polygon points="270,170 390,170 420,225 240,225" fill="#d07a2d"/>
+    <polygon points="240,230 420,230 450,285 210,285" fill="#d9b04a"/>
+    <polygon points="210,290 450,290 480,345 180,345" fill="#6fb08f"/>
+    <polygon points="180,350 480,350 510,405 150,405" fill="#4f8fb8"/>
+    <polygon points="150,410 510,410 530,440 130,440" fill="#5a6478"/>
+
+    <g font-size="16" font-weight="700" fill="#11161f" text-anchor="middle">
+      <text x="330" y="143">DOGMA</text>
+      <text x="330" y="203">AXIOMA</text>
+      <text x="330" y="263">TEOREMA</text>
+      <text x="330" y="323">HIPÓTESE</text>
+      <text x="330" y="383">EVIDÊNCIA · K</text>
+      <text x="330" y="430" fill="#e6e9ef" font-size="13">suposição [marcada]</text>
+    </g>
+
+    <g font-size="14" fill="#d9cfbd">
+      <text x="560" y="132"><tspan font-weight="700" fill="#e98b7e">só você muda</tspan> · nem --forcar passa</text>
+      <text x="560" y="152" fill="#8f9bb0">O(aprovado_humano) · □(offline → ¬externo)</text>
+
+      <text x="560" y="192"><tspan font-weight="700" fill="#f0a861">a evidência muda</tspan> · tem testado_por</text>
+      <text x="560" y="212" fill="#8f9bb0">refutado → fila para + raio de queda</text>
+
+      <text x="560" y="252"><tspan font-weight="700" fill="#e8c766">derivado pelo motor</tspan> · □p e ◇p</text>
+      <text x="560" y="272" fill="#8f9bb0">◇p ∧ ¬□p = brecha (R1) · ¬◇p = impossível (R2)</text>
+
+      <text x="560" y="312"><tspan font-weight="700" fill="#8fd0ae">o número muda</tspan> · métrica, prazo, kill-switch</text>
+      <text x="560" y="332" fill="#8f9bb0">refutada → retro propõe ajuste no fluxo</text>
+
+      <text x="560" y="372"><tspan font-weight="700" fill="#7fb8de">é registro</tspan> · fonte, link, data</text>
+      <text x="560" y="392" fill="#8f9bb0">¬K(risco) ∧ ◇risco = ponto cego (R5)</text>
+
+      <text x="560" y="430" fill="#8f9bb0">sem fonte → o curral caça as não marcadas</text>
+    </g>
+  </g>
+</svg>

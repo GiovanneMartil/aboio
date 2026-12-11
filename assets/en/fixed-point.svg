@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="Fixed-point analysis for a workflow with a loop">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f9bb0"/></marker></defs>
+  <rect width="1100" height="560" rx="18" fill="#11161f"/>
+  <g font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="40" y="50" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#f3ead8">How a loop reaches a fixed point</text>
+    <text x="40" y="78" font-size="15" fill="#8f9bb0">At b, start with all facts in □ and none in ◇. Iterate until both sets stop changing.</text>
+
+
+    <g font-size="14" fill="#f3ead8" text-anchor="middle">
+      <rect x="50" y="130" width="110" height="46" rx="10" fill="#1d2633" stroke="#8f9bb0"/><text x="105" y="151">a (start)</text><text x="105" y="168" font-size="12" fill="#8f9bb0">yields x</text>
+      <rect x="220" y="130" width="110" height="46" rx="10" fill="#1d2633" stroke="#f6c66b" stroke-width="2"/><text x="275" y="151" font-weight="700">b</text><text x="275" y="168" font-size="12" fill="#8f9bb0">yields y</text>
+      <rect x="220" y="240" width="110" height="46" rx="10" fill="#1d2633" stroke="#8f9bb0"/><text x="275" y="261">c</text><text x="275" y="278" font-size="12" fill="#8f9bb0">yields z</text>
+      <rect x="390" y="130" width="110" height="46" rx="10" fill="#1d2633" stroke="#8f9bb0"/><text x="445" y="151">d (end)</text><text x="445" y="168" font-size="12" fill="#8f9bb0">—</text>
+    </g>
+    <g stroke="#8f9bb0" stroke-width="1.6" fill="none" marker-end="url(#s)">
+      <path d="M160 153 L218 153"/><path d="M330 153 L388 153"/>
+      <path d="M255 176 L255 238"/><path d="M295 238 L295 178"/>
+    </g>
+    <text x="310" y="214" font-size="12" fill="#e8963d">loop b ⇄ c</text>
+    <text x="50" y="330" font-size="13" fill="#8f9bb0">pred(b) = { a, c } · pred(c) = { b } · pred(d) = { b }</text>
+    <text x="50" y="352" font-size="13" fill="#8f9bb0">universe = { x, y, z }</text>
+
+
+    <g font-size="14">
+      <rect x="560" y="110" width="510" height="38" rx="8" fill="#1d2633"/>
+      <text x="580" y="135" fill="#d9cfbd" font-weight="700">round</text>
+      <text x="690" y="135" fill="#f6c66b" font-weight="700">□ on entry to b</text>
+      <text x="880" y="135" fill="#7fd1b9" font-weight="700">◇ on entry to b</text>
+
+      <text x="590" y="182" fill="#f3ead8">0</text>
+      <text x="690" y="182" fill="#f3ead8">{ x, y, z }</text><text x="880" y="182" fill="#f3ead8">∅</text>
+      <text x="1000" y="182" fill="#8f9bb0" font-size="12">initial sets</text>
+
+      <text x="590" y="228" fill="#f3ead8">1</text>
+      <text x="690" y="228" fill="#f3ead8">{ x }</text><text x="880" y="228" fill="#f3ead8">{ x, z }</text>
+      <text x="760" y="228" fill="#e98b7e" font-size="12">− y, z</text><text x="975" y="228" fill="#7fd1b9" font-size="12">+ x, z</text>
+
+      <text x="590" y="274" fill="#f3ead8">2</text>
+      <text x="690" y="274" fill="#f3ead8">{ x }</text><text x="880" y="274" fill="#f3ead8">{ x, y, z }</text>
+      <text x="975" y="274" fill="#7fd1b9" font-size="12">+ y (loop)</text>
+
+      <text x="590" y="320" fill="#f3ead8">3</text>
+      <text x="690" y="320" fill="#f3ead8">{ x }</text><text x="880" y="320" fill="#f3ead8">{ x, y, z }</text>
+      <text x="975" y="320" fill="#f6c66b" font-size="12" font-weight="700">stable</text>
+    </g>
+    <g stroke="#263042"><line x1="560" y1="200" x2="1070" y2="200"/><line x1="560" y1="246" x2="1070" y2="246"/><line x1="560" y1="292" x2="1070" y2="292"/></g>
+
+    <rect x="40" y="380" width="1030" height="150" rx="12" fill="#1a1f2a" stroke="#263042"/>
+    <g font-size="15" fill="#f3ead8">
+      <text x="65" y="414"><tspan fill="#f6c66b" font-weight="700">At b,</tspan> only x is guaranteed (□). Both y and z are possible (◇) on a later visit.</text>
+      <text x="65" y="438">A direct path from a reaches b without z. Requiring z at b would trigger a gap on the first visit.</text>
+      <text x="65" y="474" fill="#d9cfbd"><tspan fill="#e8963d" font-weight="700">Why this terminates</tspan> · □ can only shrink and ◇ can only grow within a finite set of facts.</text>
+      <text x="65" y="498" fill="#d9cfbd">Each round changes at least one set or stops. Eventually, all sets are stable.</text>
+    </g>
+  </g>
+</svg>

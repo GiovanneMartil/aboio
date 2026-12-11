@@ -1,0 +1,83 @@
+# Exemplo DE PROPÓSITO cheio de falhas, para ver a auditoria funcionando.
+# python -m aboio auditar fluxos/exemplos/com-brechas.toml
+
+[fluxo]
+nome = "com-brechas"
+inicio = "pesquisa"
+objetivo = ["publicado"]
+
+[[axioma]]
+id = "A1"
+afirma = "tendencia_dura_um_mes"
+porque = "Achismo que ninguém testa."
+
+[[dogma]]
+id = "D1"
+se = "publicado"
+entao_antes = ["fonte_citada"]
+motivo = "Nada público sem fonte."
+
+[[passo]]
+id = "pesquisa"
+agente = "pesquisador"
+produz = ["tendencias"]
+riscos = ["fonte_desatualizada"]
+offline = true
+proximos = ["roteiro", "atalho"]
+
+[[passo]]
+id = "atalho"
+agente = "roteirista"
+descricao = "Ramo que pula a auditoria."
+produz = ["texto_peca"]
+offline = true
+proximos = ["publicar"]
+
+[[passo]]
+id = "roteiro"
+agente = "roteirista"
+requer = ["pauta"]
+produz = ["texto_peca", "rascunho_extra"]
+offline = true
+proximos = ["curral"]
+
+[[passo]]
+id = "curral"
+agente = "auditor"
+requer = ["texto_peca"]
+produz = ["peca_auditada"]
+offline = true
+proximos = ["publicar", "refazer"]
+
+[[passo]]
+id = "refazer"
+agente = "roteirista"
+descricao = "Laço de retrabalho que nunca volta ao fluxo."
+offline = true
+proximos = ["refazer_de_novo"]
+
+[[passo]]
+id = "refazer_de_novo"
+agente = "roteirista"
+offline = true
+proximos = ["refazer"]
+
+[[passo]]
+id = "publicar"
+agente = "publicador"
+requer = ["peca_auditada"]
+produz = ["publicado"]
+riscos = ["texto_divergente"]
+efeito = "externo"
+offline = true
+proximos = ["metricas"]
+
+[[passo]]
+id = "metricas"
+agente = "analista"
+verifica = ["texto_divergente"]
+offline = true
+
+[[passo]]
+id = "orfao"
+agente = "analista"

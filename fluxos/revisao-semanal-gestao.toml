@@ -1,0 +1,74 @@
+# Revisão semanal de gestão: números, diagnóstico, cisnes negros e plano.
+
+[fluxo]
+adaptativo = true
+prioridades = ["confiabilidade dos dados", "impacto no gargalo", "custo de execução"]
+nome = "revisao-semanal-gestao"
+inicio = "numeros"
+objetivo = ["decisao"]
+
+[[dogma]]
+id = "D1"
+se = "plano_semana"
+entao_antes = ["riscos_mapeados"]
+motivo = "Nenhum plano sem os cisnes negros mapeados."
+
+[[axioma]]
+id = "A1"
+afirma = "numeros_sao_confiaveis"
+porque = "As fontes da semana (Publora, GA4, CRM) estão com o rastreio funcionando."
+testado_por = "cisnes"
+
+[[passo]]
+id = "numeros"
+metodos = ["observacional"]
+agente = "analista"
+descricao = "Junte os números da semana (conteúdo, leads, vendas, caixa) com período e fonte."
+ferramentas = ["publora"]
+produz = ["metricas_semana", "fonte_citada"]
+riscos = ["dado_incompleto"]
+offline = true
+proximos = ["diagnostico"]
+
+[[passo]]
+id = "diagnostico"
+metodos = ["abducao", "contrainducao"]
+agente = "estrategista"
+descricao = "O que mudou, por quê, e qual hipótese testar na semana."
+ferramentas = []
+requer = ["metricas_semana", "numeros_sao_confiaveis"]
+produz = ["diagnostico", "hipotese"]
+riscos = ["premissa_fragil"]
+offline = true
+proximos = ["cisnes"]
+
+[[passo]]
+id = "cisnes"
+agente = "auditor"
+descricao = "Cisnes negros, brechas e pontos cegos do diagnóstico."
+ferramentas = []
+requer = ["diagnostico", "fonte_citada"]
+verifica = ["dado_incompleto", "premissa_fragil"]
+produz = ["riscos_mapeados"]
+offline = true
+proximos = ["plano"]
+
+[[passo]]
+id = "plano"
+metodos = ["reverso", "sistemico"]
+agente = "estrategista"
+descricao = "Plano da semana com no máximo 3 frentes, dono e prazo; o resto vai para 'não agora'."
+ferramentas = []
+requer = ["riscos_mapeados", "hipotese"]
+produz = ["plano_semana"]
+riscos = ["excesso_de_frentes"]
+offline = true
+proximos = ["decidir"]
+
+[[passo]]
+id = "decidir"
+agente = "humano"
+descricao = "Você corta frentes e aprova o plano. Cheque se sobraram mais de 3 frentes."
+requer = ["plano_semana"]
+verifica = ["excesso_de_frentes"]
+produz = ["decisao"]

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="Raio de queda: quando o axioma A1 é refutado, modus tollens em cadeia derruba todos os passos que dependiam dele">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e98b7e"/></marker></defs>
+  <rect width="1100" height="600" rx="18" fill="#11161f"/>
+  <g font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="40" y="50" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#f3ead8">Raio de queda: modus tollens em cadeia</text>
+    <text x="40" y="78" font-size="15" fill="#8f9bb0">Fluxo carrossel-semanal. A pesquisa responde "AXIOMA A1: REFUTADO". O que deixa de ter base?</text>
+
+    <!-- regra -->
+    <rect x="40" y="100" width="1020" height="62" rx="12" fill="#1a1f2a" stroke="#263042"/>
+    <text x="65" y="128" font-size="16" fill="#f3ead8">base(s) → requer(s)<tspan dx="28">¬requer(s)</tspan><tspan dx="28">⊢</tspan><tspan dx="28">¬base(s)</tspan><tspan dx="40" fill="#8f9bb0" font-size="14">(modus tollens)</tspan></text>
+    <text x="65" y="150" font-size="13" fill="#8f9bb0">"Se o passo tem base, o que ele requer vale. O que ele requer não vale. Logo, o passo não tem base." E o que ele produziria também cai.</text>
+
+    <!-- cascata -->
+    <g font-size="13" fill="#f3ead8">
+      <rect x="40" y="190" width="200" height="56" rx="12" fill="#3a1d1d" stroke="#e98b7e" stroke-width="2"/>
+      <text x="58" y="214" font-weight="700">A1 publico_esta_no_</text><text x="58" y="234" font-weight="700">instagram  ✗</text>
+
+      <g transform="translate(290,190)">
+        <rect width="170" height="56" rx="12" fill="#2b1d1d" stroke="#e98b7e"/><text x="16" y="24" font-weight="700">pesquisa</text><text x="16" y="44" fill="#8f9bb0">tendencias, fonte ✗</text>
+      </g>
+      <g transform="translate(510,190)">
+        <rect width="170" height="56" rx="12" fill="#2b1d1d" stroke="#e98b7e"/><text x="16" y="24" font-weight="700">estrategia</text><text x="16" y="44" fill="#8f9bb0">pauta, hipotese ✗</text>
+      </g>
+      <g transform="translate(730,190)">
+        <rect width="150" height="56" rx="12" fill="#2b1d1d" stroke="#e98b7e"/><text x="16" y="24" font-weight="700">roteiro</text><text x="16" y="44" fill="#8f9bb0">texto_peca ✗</text>
+      </g>
+      <g transform="translate(910,190)">
+        <rect width="150" height="56" rx="12" fill="#2b1d1d" stroke="#e98b7e"/><text x="16" y="24" font-weight="700">design</text><text x="16" y="44" fill="#8f9bb0">arte_spec ✗</text>
+      </g>
+
+      <g transform="translate(910,290)">
+        <rect width="150" height="56" rx="12" fill="#2b1d1d" stroke="#e98b7e"/><text x="16" y="24" font-weight="700">curral</text><text x="16" y="44" fill="#8f9bb0">peca_auditada ✗</text>
+      </g>
+      <g transform="translate(730,290)">
+        <rect width="150" height="56" rx="12" fill="#2b1d1d" stroke="#e98b7e"/><text x="16" y="24" font-weight="700">portao</text><text x="16" y="44" fill="#8f9bb0">aprovado_humano ✗</text>
+      </g>
+      <g transform="translate(510,290)">
+        <rect width="170" height="56" rx="12" fill="#2b1d1d" stroke="#e98b7e"/><text x="16" y="24" font-weight="700">publicar</text><text x="16" y="44" fill="#8f9bb0">publicado ✗</text>
+      </g>
+      <g transform="translate(290,290)">
+        <rect width="170" height="56" rx="12" fill="#2b1d1d" stroke="#e98b7e"/><text x="16" y="24" font-weight="700">metricas</text><text x="16" y="44" fill="#8f9bb0">aprendizado ✗</text>
+      </g>
+    </g>
+    <g stroke="#e98b7e" stroke-width="1.8" fill="none" marker-end="url(#s)">
+      <path d="M240 218 L288 218"/><path d="M460 218 L508 218"/><path d="M680 218 L728 218"/><path d="M880 218 L908 218"/>
+      <path d="M985 246 L985 288"/><path d="M910 318 L882 318"/><path d="M730 318 L682 318"/><path d="M510 318 L462 318"/>
+    </g>
+
+    <!-- comparação -->
+    <rect x="40" y="380" width="500" height="190" rx="12" fill="#1a1f2a" stroke="#263042"/>
+    <text x="60" y="412" font-size="16" font-weight="700" fill="#f6c66b">Qual premissa testar primeiro?</text>
+    <g font-size="14" fill="#f3ead8">
+      <text x="60" y="446">A1 público no Instagram</text><text x="350" y="446" fill="#e98b7e" font-weight="700">derruba 8 passos</text>
+      <rect x="60" y="456" width="440" height="10" rx="5" fill="#e98b7e"/>
+      <text x="60" y="494">A2 denso gera salvamento</text><text x="350" y="494" fill="#e8963d" font-weight="700">derruba 7 passos</text>
+      <rect x="60" y="504" width="385" height="10" rx="5" fill="#e8963d"/>
+      <text x="60" y="548" font-size="13" fill="#8f9bb0">Maior raio = mais peso apoiado. Teste cedo (A1 é testado já na pesquisa).</text>
+    </g>
+
+    <rect x="560" y="380" width="500" height="190" rx="12" fill="#1a1f2a" stroke="#263042"/>
+    <text x="580" y="412" font-size="16" font-weight="700" fill="#7fd1b9">O que a fila faz</text>
+    <g font-size="14" fill="#f3ead8">
+      <text x="580" y="444">1. tira publico_esta_no_instagram da base de fatos</text>
+      <text x="580" y="472">2. calcula o raio de queda (os 8 passos acima)</text>
+      <text x="580" y="500">3. para no passo e manda o aviso:</text>
+      <text x="580" y="530" font-family="'Cascadia Code',Consolas,monospace" font-size="12" fill="#e98b7e">BLOQUEIO: axioma refutado (A1); caem: curral,</text>
+      <text x="580" y="550" font-family="'Cascadia Code',Consolas,monospace" font-size="12" fill="#e98b7e">design, estrategia, metricas, pesquisa, ...</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+aboio.toml
+estado/*
+!estado/.gitkeep
+__pycache__/
+*.pyc
+.env
+agentes/local/

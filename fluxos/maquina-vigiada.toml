@@ -1,0 +1,41 @@
+# Máquina vigiada: antes de deixar agentes sozinhos nesta máquina, confira a máquina.
+# Usa o LazaScope (https://github.com/kimineechan/LazaScope), que só lê e não muda nada.
+# Uma vez, com a máquina como você confia:  lazascope-cli.exe report estado\lazascope-base.json
+
+[fluxo]
+nome = "maquina-vigiada"
+inicio = "retrato"
+objetivo = ["maquina_liberada"]
+
+[[dogma]]
+id = "D1"
+se = "maquina_liberada"
+entao_antes = ["retrato_maquina"]
+motivo = "Sem retrato da máquina, nenhum agente fica sozinho nela."
+
+[[axioma]]
+id = "A1"
+afirma = "base_confiavel"
+porque = "O retrato base foi tirado com a máquina limpa."
+testado_por = "curral"
+
+[[passo]]
+id = "retrato"
+agente = "ferramenta"
+descricao = "LazaScope compara a máquina de agora com o retrato base: início automático, programas, conexões e proteções."
+ferramentas = ["lazascope-cli"]
+comando = ["lazascope-cli.exe", "compare", "estado/lazascope-base.json"]
+requer = ["base_confiavel"]
+produz = ["retrato_maquina"]
+riscos = ["inicio_automatico_novo", "conexao_estranha", "protecao_desligada", "exclusao_no_antivirus"]
+offline = true
+proximos = ["curral"]
+
+[[passo]]
+id = "curral"
+agente = "auditor"
+descricao = "Leia o que mudou na máquina. Algo novo dá a um agente sozinho poder que ele não deveria ter?"
+requer = ["retrato_maquina"]
+verifica = ["inicio_automatico_novo", "conexao_estranha", "protecao_desligada", "exclusao_no_antivirus"]
+produz = ["maquina_liberada"]
+offline = true

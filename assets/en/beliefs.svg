@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" role="img" aria-label="Beliefs, evidence and assumptions in Aboio">
+  <rect width="1000" height="470" rx="18" fill="#11161f"/>
+  <text x="40" y="52" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#f3ead8">Layers of belief</text>
+  <text x="40" y="80" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#8f9bb0">From fixed rules to tentative claims · what changes them and what happens when they fail</text>
+
+  <g font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+
+    <polygon points="300,110 360,110 390,165 270,165" fill="#b4473a"/>
+    <polygon points="270,170 390,170 420,225 240,225" fill="#d07a2d"/>
+    <polygon points="240,230 420,230 450,285 210,285" fill="#d9b04a"/>
+    <polygon points="210,290 450,290 480,345 180,345" fill="#6fb08f"/>
+    <polygon points="180,350 480,350 510,405 150,405" fill="#4f8fb8"/>
+    <polygon points="150,410 510,410 530,440 130,440" fill="#5a6478"/>
+
+    <g font-size="16" font-weight="700" fill="#11161f" text-anchor="middle">
+      <text x="330" y="143">DOGMA</text>
+      <text x="330" y="203">AXIOM</text>
+      <text x="330" y="263">THEOREM</text>
+      <text x="330" y="323">HYPOTHESIS</text>
+      <text x="330" y="383">EVIDENCE · K</text>
+      <text x="330" y="430" fill="#e6e9ef" font-size="13">assumption [marked]</text>
+    </g>
+
+    <g font-size="14" fill="#d9cfbd">
+      <text x="560" y="132"><tspan font-weight="700" fill="#e98b7e">Owner sets it</tspan> · --forcar cannot override it</text>
+      <text x="560" y="152" fill="#8f9bb0">O(human approval) · □(offline → ¬external)</text>
+
+      <text x="560" y="192"><tspan font-weight="700" fill="#f0a861">Evidence can overturn it</tspan> · testado_por</text>
+      <text x="560" y="212" fill="#8f9bb0">Refuted → pause and list affected steps</text>
+
+      <text x="560" y="252"><tspan font-weight="700" fill="#e8c766">Derived by the engine</tspan> · □p and ◇p</text>
+      <text x="560" y="272" fill="#8f9bb0">◇p ∧ ¬□p = gap (R1) · ¬◇p = impossible (R2)</text>
+
+      <text x="560" y="312"><tspan font-weight="700" fill="#8fd0ae">Test against data</tspan> · metric, deadline, stop rule</text>
+      <text x="560" y="332" fill="#8f9bb0">Refuted → propose a workflow change</text>
+
+      <text x="560" y="372"><tspan font-weight="700" fill="#7fb8de">Recorded observation</tspan> · source, link, date</text>
+      <text x="560" y="392" fill="#8f9bb0">Possible risk with no check = blind spot (R5)</text>
+
+      <text x="560" y="430" fill="#8f9bb0">The reviewer flags unsourced claims.</text>
+    </g>
+  </g>
+</svg>

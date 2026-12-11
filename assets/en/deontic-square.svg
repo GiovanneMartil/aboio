@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="Obligations, prohibitions and permissions in Aboio">
+  <rect width="1100" height="600" rx="18" fill="#11161f"/>
+  <g font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="40" y="50" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#f3ead8">The deontic square in Aboio</text>
+    <text x="40" y="78" font-size="15" fill="#8f9bb0">O = required · F = forbidden · P = permitted · four positions in a workflow</text>
+
+
+    <g stroke-width="2" fill="none">
+      <line x1="330" y1="170" x2="770" y2="170" stroke="#e98b7e"/>
+      <line x1="330" y1="440" x2="770" y2="440" stroke="#7fd1b9" stroke-dasharray="6 5"/>
+      <line x1="240" y1="200" x2="240" y2="410" stroke="#8f9bb0"/>
+      <line x1="860" y1="200" x2="860" y2="410" stroke="#8f9bb0"/>
+      <line x1="320" y1="200" x2="780" y2="410" stroke="#f6c66b"/>
+      <line x1="780" y1="200" x2="320" y2="410" stroke="#f6c66b"/>
+    </g>
+    <g font-size="13" text-anchor="middle">
+      <rect x="470" y="155" width="160" height="28" rx="14" fill="#11161f"/><text x="550" y="174" fill="#e98b7e">contraries · at most one</text>
+      <rect x="455" y="426" width="190" height="28" rx="14" fill="#11161f"/><text x="550" y="445" fill="#7fd1b9">subcontraries · at least one</text>
+      <rect x="480" y="291" width="140" height="28" rx="14" fill="#11161f"/><text x="550" y="310" fill="#f6c66b">contradictions</text>
+      <text x="215" y="310" fill="#8f9bb0" transform="rotate(-90 215 310)">implication Op → Pp</text>
+      <text x="885" y="310" fill="#8f9bb0" transform="rotate(90 885 310)">implication Fp → P¬p</text>
+    </g>
+
+
+    <g>
+      <rect x="60" y="110" width="270" height="110" rx="14" fill="#2a1f1b" stroke="#e8963d" stroke-width="2"/>
+      <text x="80" y="146" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#f6c66b">O p</text>
+      <text x="140" y="146" font-size="14" fill="#d9cfbd">required</text>
+      <text x="80" y="174" font-size="13" fill="#f3ead8">O(human approval) before</text>
+      <text x="80" y="194" font-size="13" fill="#f3ead8">any external action</text>
+      <text x="80" y="212" font-size="12" fill="#8f9bb0">checked with □ on all paths</text>
+
+      <rect x="770" y="110" width="280" height="110" rx="14" fill="#2b1d1d" stroke="#e98b7e" stroke-width="2"/>
+      <text x="790" y="146" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#e98b7e">F p ≡ O¬p</text>
+      <text x="925" y="146" font-size="14" fill="#d9cfbd">forbidden</text>
+      <text x="790" y="174" font-size="13" fill="#f3ead8">F(external ∧ offline)</text>
+      <text x="790" y="194" font-size="13" fill="#f3ead8">F(published ∧ ¬sourced)</text>
+      <text x="790" y="212" font-size="12" fill="#8f9bb0">dogmas override --forcar</text>
+
+      <rect x="60" y="390" width="270" height="110" rx="14" fill="#1b2a24" stroke="#7fd1b9" stroke-width="2"/>
+      <text x="80" y="426" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#7fd1b9">P p ≡ ¬O¬p</text>
+      <text x="230" y="426" font-size="14" fill="#d9cfbd">permitted</text>
+      <text x="80" y="454" font-size="13" fill="#f3ead8">P(offline read) · P(write)</text>
+      <text x="80" y="474" font-size="13" fill="#f3ead8">offline = true, efeito ≠ externo</text>
+      <text x="80" y="492" font-size="12" fill="#8f9bb0">no operator required</text>
+
+      <rect x="770" y="390" width="280" height="110" rx="14" fill="#1b2230" stroke="#7fb8de" stroke-width="2"/>
+      <text x="790" y="426" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#7fb8de">P¬p ≡ ¬Op</text>
+      <text x="930" y="426" font-size="14" fill="#d9cfbd">may refrain</text>
+      <text x="790" y="454" font-size="13" fill="#f3ead8">P¬publish · the agent may</text>
+      <text x="790" y="474" font-size="13" fill="#f3ead8">stop and flag BLOQUEIO</text>
+      <text x="790" y="492" font-size="12" fill="#8f9bb0">Pp ∧ P¬p = optional</text>
+    </g>
+
+    <rect x="40" y="525" width="1020" height="55" rx="12" fill="#1a1f2a" stroke="#263042"/>
+    <text x="60" y="558" font-size="15" fill="#d9cfbd">In the audit, <tspan fill="#f6c66b">O</tspan> implies <tspan font-family="'Cambria Math',serif">□</tspan> for external actions · <tspan fill="#e98b7e">F</tspan> sets a constraint · <tspan fill="#7fd1b9">P</tspan> permits unattended work · <tspan fill="#7fb8de">P¬</tspan> allows the agent to stop.</text>
+  </g>
+</svg>

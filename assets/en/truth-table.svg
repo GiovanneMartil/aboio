@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="The intersection and union of predecessor facts">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8f9bb0"/></marker></defs>
+  <rect width="1100" height="560" rx="18" fill="#11161f"/>
+  <g font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="40" y="50" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#f3ead8">□ is intersection, ◇ is union</text>
+    <text x="40" y="78" font-size="15" fill="#8f9bb0">Each predecessor represents a possible path. □ requires all paths. ◇ requires at least one.</text>
+
+
+    <g font-size="14" fill="#f3ead8" text-anchor="middle">
+      <rect x="40" y="120" width="150" height="46" rx="10" fill="#1d2633" stroke="#8f9bb0"/><text x="115" y="141">A</text><text x="115" y="158" font-size="12" fill="#8f9bb0">yields x, y</text>
+      <rect x="40" y="200" width="150" height="46" rx="10" fill="#1d2633" stroke="#8f9bb0"/><text x="115" y="221">B</text><text x="115" y="238" font-size="12" fill="#8f9bb0">yields x</text>
+      <rect x="40" y="280" width="150" height="46" rx="10" fill="#1d2633" stroke="#8f9bb0"/><text x="115" y="301">C</text><text x="115" y="318" font-size="12" fill="#8f9bb0">yields x, z</text>
+      <rect x="270" y="200" width="120" height="46" rx="10" fill="#1d2633" stroke="#f6c66b" stroke-width="2"/><text x="330" y="221" font-weight="700">D</text><text x="330" y="238" font-size="12" fill="#8f9bb0">needs ?</text>
+    </g>
+    <g stroke="#8f9bb0" stroke-width="1.6" fill="none" marker-end="url(#s)">
+      <path d="M190 143 L268 213"/><path d="M190 223 L268 223"/><path d="M190 303 L268 233"/>
+    </g>
+
+
+    <g font-size="15" fill="#d9cfbd">
+      <rect x="440" y="110" width="630" height="40" rx="8" fill="#1d2633"/>
+      <text x="465" y="136" font-weight="700">p</text>
+      <text x="540" y="136" font-weight="700" text-anchor="middle">via A</text>
+      <text x="620" y="136" font-weight="700" text-anchor="middle">via B</text>
+      <text x="700" y="136" font-weight="700" text-anchor="middle">via C</text>
+      <text x="790" y="136" font-weight="700" text-anchor="middle" fill="#f6c66b">□p (∧)</text>
+      <text x="880" y="136" font-weight="700" text-anchor="middle" fill="#7fd1b9">◇p (∨)</text>
+      <text x="935" y="136" font-weight="700">D needs p</text>
+    </g>
+    <g font-size="16" text-anchor="middle">
+
+      <text x="465" y="186" text-anchor="start" fill="#f3ead8" font-weight="700">x</text>
+      <text x="540" y="186" fill="#7fd1b9">✓</text><text x="620" y="186" fill="#7fd1b9">✓</text><text x="700" y="186" fill="#7fd1b9">✓</text>
+      <text x="790" y="186" fill="#7fd1b9" font-weight="700">✓</text><text x="880" y="186" fill="#7fd1b9" font-weight="700">✓</text>
+      <text x="935" y="186" text-anchor="start" font-size="14" fill="#7fd1b9">guaranteed</text>
+
+      <text x="465" y="232" text-anchor="start" fill="#f3ead8" font-weight="700">y</text>
+      <text x="540" y="232" fill="#7fd1b9">✓</text><text x="620" y="232" fill="#e98b7e">✗</text><text x="700" y="232" fill="#e98b7e">✗</text>
+      <text x="790" y="232" fill="#e98b7e" font-weight="700">✗</text><text x="880" y="232" fill="#7fd1b9" font-weight="700">✓</text>
+      <text x="935" y="232" text-anchor="start" font-size="14" fill="#e8963d">R1 gap</text>
+
+      <text x="465" y="278" text-anchor="start" fill="#f3ead8" font-weight="700">z</text>
+      <text x="540" y="278" fill="#e98b7e">✗</text><text x="620" y="278" fill="#e98b7e">✗</text><text x="700" y="278" fill="#7fd1b9">✓</text>
+      <text x="790" y="278" fill="#e98b7e" font-weight="700">✗</text><text x="880" y="278" fill="#7fd1b9" font-weight="700">✓</text>
+      <text x="935" y="278" text-anchor="start" font-size="14" fill="#e8963d">R1 gap</text>
+
+      <text x="465" y="324" text-anchor="start" fill="#f3ead8" font-weight="700">w</text>
+      <text x="540" y="324" fill="#e98b7e">✗</text><text x="620" y="324" fill="#e98b7e">✗</text><text x="700" y="324" fill="#e98b7e">✗</text>
+      <text x="790" y="324" fill="#e98b7e" font-weight="700">✗</text><text x="880" y="324" fill="#e98b7e" font-weight="700">✗</text>
+      <text x="935" y="324" text-anchor="start" font-size="14" fill="#e98b7e">R2 impossible</text>
+    </g>
+    <g stroke="#263042"><line x1="440" y1="205" x2="1070" y2="205"/><line x1="440" y1="251" x2="1070" y2="251"/><line x1="440" y1="297" x2="1070" y2="297"/></g>
+
+
+    <rect x="40" y="370" width="1030" height="160" rx="12" fill="#1a1f2a" stroke="#263042"/>
+    <g font-size="17" fill="#f3ead8">
+      <text x="65" y="408"><tspan fill="#f6c66b" font-family="'Cambria Math',serif" font-size="20">□</tspan>p at D  ≡  ⋀<tspan font-size="12" baseline-shift="sub">q ∈ pred(D)</tspan> ( □p at q  ∨  q yields p )</text>
+      <text x="65" y="444"><tspan fill="#7fd1b9" font-family="'Cambria Math',serif" font-size="20">◇</tspan>p at D  ≡  ⋁<tspan font-size="12" baseline-shift="sub">q ∈ pred(D)</tspan> ( ◇p at q  ∨  q yields p )</text>
+      <text x="65" y="482" fill="#d9cfbd">Duality · □p ≡ ¬◇¬p   ·   ◇p ≡ ¬□¬p</text>
+      <text x="65" y="512" font-size="14" fill="#8f9bb0">Check the □ column for every required fact. A mark only in ◇ means at least one path lacks it.</text>
+    </g>
+  </g>
+</svg>

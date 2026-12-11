@@ -1,0 +1,52 @@
+# Radar noturno: roda com você off e entrega o radar auditado de manhã.
+
+[fluxo]
+nome = "radar-tendencias"
+inicio = "coleta"
+objetivo = ["radar_auditado", "decisao"]
+
+[[axioma]]
+id = "A1"
+afirma = "trinta_dias_bastam"
+porque = "Tendência de conteúdo envelhece rápido; o que tem mais de 30 dias já foi explorado."
+testado_por = "curral"
+
+[[passo]]
+id = "coleta"
+agente = "pesquisador"
+descricao = "Varra o tema nas fontes dos últimos 30 dias e nos perfis de referência (só públicos)."
+ferramentas = ["last30days", "jev-social", "instagram-scraper", "sharp-search"]
+requer = ["trinta_dias_bastam"]
+produz = ["tendencias", "fonte_citada"]
+riscos = ["fonte_desatualizada", "vies_de_amostra", "bloqueio_de_plataforma"]
+offline = true
+proximos = ["sintese"]
+
+[[passo]]
+id = "sintese"
+agente = "estrategista"
+descricao = "Transforme os achados em 3 a 5 oportunidades com hipótese e kill-switch."
+ferramentas = []
+requer = ["tendencias"]
+produz = ["oportunidades"]
+riscos = ["premissa_fragil"]
+offline = true
+proximos = ["curral"]
+
+[[passo]]
+id = "curral"
+agente = "auditor"
+descricao = "Ache contra-evidência, viés de amostra e o ponto cego de cada oportunidade."
+ferramentas = []
+requer = ["oportunidades", "fonte_citada"]
+verifica = ["fonte_desatualizada", "vies_de_amostra", "bloqueio_de_plataforma", "premissa_fragil"]
+produz = ["radar_auditado"]
+offline = true
+proximos = ["decidir"]
+
+[[passo]]
+id = "decidir"
+agente = "humano"
+descricao = "Você escolhe qual oportunidade vira pauta: python -m aboio aprovar <execucao> decidir --nota '...'"
+requer = ["radar_auditado"]
+produz = ["decisao"]

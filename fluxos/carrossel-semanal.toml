@@ -1,0 +1,121 @@
+# Carrossel semanal no Instagram: pesquisa até métrica, com portão humano.
+# Rode: python -m aboio auditar fluxos/carrossel-semanal.toml
+
+[fluxo]
+adaptativo = true
+limite_contexto = 48000
+prioridades = ["fidelidade à fonte", "utilidade para o público", "salvamentos"]
+nome = "carrossel-semanal"
+inicio = "pesquisa"
+objetivo = ["publicado", "aprendizado"]
+
+# Dogma: inviolável. Nem --forcar passa por cima.
+[[dogma]]
+id = "D1"
+se = "publicado"
+entao_antes = ["aprovado_humano", "fonte_citada", "peca_auditada"]
+motivo = "Nada vai a público sem fonte, auditoria e o seu ok."
+
+# Axiomas: premissas que assumimos para andar rápido, cada uma com quem a testa.
+[[axioma]]
+id = "A1"
+afirma = "publico_esta_no_instagram"
+porque = "O público que compra está no Instagram, não só no LinkedIn."
+testado_por = "pesquisa"
+
+[[axioma]]
+id = "A2"
+afirma = "conteudo_denso_gera_salvamento"
+porque = "Carrosséis densos tiveram mais salvamentos que os leves no último trimestre."
+testado_por = "metricas"
+
+[[passo]]
+id = "pesquisa"
+agente = "pesquisador"
+descricao = "Levante o que o público do tema discutiu nos últimos 30 dias e quais ganchos performaram."
+ferramentas = ["last30days", "jev-social", "ig-hook-extractor", "ig-audience-insights"]
+requer = ["publico_esta_no_instagram"]
+produz = ["tendencias", "fonte_citada"]
+riscos = ["fonte_desatualizada", "vies_de_amostra"]
+offline = true
+proximos = ["estrategia"]
+
+[[passo]]
+id = "estrategia"
+metodos = ["comportamental", "estrategico"]
+agente = "estrategista"
+descricao = "Escolha a tese da semana, a hipótese testável, o kill-switch e a pauta do carrossel."
+ferramentas = []
+requer = ["tendencias", "conteudo_denso_gera_salvamento"]
+produz = ["pauta", "hipotese"]
+riscos = ["premissa_fragil"]
+offline = true
+proximos = ["roteiro"]
+
+[[passo]]
+id = "roteiro"
+contexto_extra = ["pesquisa"]
+agente = "roteirista"
+descricao = "Escreva o carrossel (4 a 7 slides) e a legenda em texto puro."
+ferramentas = ["ig-carousel-planner", "ig-caption-writer", "ig-humanizer", "ig-hashtag-strategist"]
+requer = ["pauta"]
+produz = ["texto_peca"]
+riscos = ["promessa_de_resultado", "dado_pessoal", "plagio"]
+offline = true
+proximos = ["design"]
+
+[[passo]]
+id = "design"
+agente = "designer"
+descricao = "Especifique a arte de cada slide e rode /impeccable critique."
+ferramentas = ["impeccable"]
+requer = ["texto_peca"]
+produz = ["arte_spec"]
+riscos = ["ai_slop", "contraste_baixo"]
+offline = true
+proximos = ["curral"]
+
+[[passo]]
+id = "curral"
+agente = "auditor"
+descricao = "Varredura modal da peça inteira: brechas, pontos cegos, regras de publicidade, proteção de dados e direito autoral."
+ferramentas = ["impeccable"]
+requer = ["texto_peca", "arte_spec", "fonte_citada"]
+verifica = ["fonte_desatualizada", "vies_de_amostra", "premissa_fragil", "promessa_de_resultado", "dado_pessoal", "plagio", "ai_slop", "contraste_baixo"]
+produz = ["peca_auditada"]
+offline = true
+proximos = ["portao"]
+
+[[passo]]
+id = "portao"
+agente = "humano"
+descricao = "Você lê a peça auditada e aprova: python -m aboio aprovar <execucao> portao"
+requer = ["peca_auditada"]
+produz = ["aprovado_humano"]
+proximos = ["publicar"]
+
+[[passo]]
+id = "publicar"
+contexto_extra = ["roteiro", "design"]
+agente = "publicador"
+descricao = "Agende no Publora exatamente o texto e as artes aprovados."
+ferramentas = ["publora"]
+requer = ["aprovado_humano", "peca_auditada"]
+produz = ["publicado"]
+riscos = ["texto_divergente"]
+verifica = ["texto_divergente"]
+efeito = "externo"
+offline = false
+proximos = ["metricas"]
+
+[[passo]]
+id = "metricas"
+metodos = ["inducao", "contrafactual"]
+agente = "analista"
+descricao = "48 h depois: leia as métricas, julgue a hipótese e proponha a mudança do fluxo."
+ferramentas = ["publora", "ig-audience-insights"]
+requer = ["publicado", "hipotese"]
+verifica = ["texto_divergente"]
+produz = ["aprendizado"]
+offline = true
+apos_h = 48

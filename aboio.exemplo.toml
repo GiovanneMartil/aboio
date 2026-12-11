@@ -1,0 +1,23 @@
+# Copie para aboio.toml (ignorado pelo git) e ajuste.
+
+[runner]
+# Comando que executa UM passo. O prompt montado vai pela entrada padrão.
+# Vazio = modo ensaio: o aboio só monta os prompts em estado/<execucao>/prompts/.
+comando = []
+# Exemplos (escolha um):
+# comando = ["claude", "-p", "--output-format", "text", "--allowedTools", "Read,Grep,Glob,WebSearch,WebFetch"]
+# comando = ["codex", "exec", "-"]
+entrada = "stdin"     # stdin | argumento (use {prompt_arquivo} no comando)
+timeout_s = 1800
+tentativas = 2
+espera_s = 30
+
+[aviso]
+# windows = toast nativo · ntfy = celular via ntfy.sh · telegram · webhook
+canais = ["windows"]
+ntfy_url = ""         # ex.: https://ntfy.sh/um-topico-dificil-de-adivinhar
+webhook_url = ""
+# Telegram: defina ABOIO_TELEGRAM_TOKEN e ABOIO_TELEGRAM_CHAT no ambiente.
+
+[estado]
+pasta = "estado"
