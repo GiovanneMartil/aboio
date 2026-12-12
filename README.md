@@ -16,6 +16,9 @@
   <img alt="Sem dependências externas no núcleo" src="https://img.shields.io/badge/depend%C3%AAncias-zero-287b66">
   <img alt="45 testes" src="https://img.shields.io/badge/testes-45-287b66">
   <img alt="13 métodos" src="https://img.shields.io/badge/m%C3%A9todos-13-b86122">
+  <img alt="Lógica modal" src="https://img.shields.io/badge/l%C3%B3gica-%E2%96%A1%20%E2%97%87%20O%20K-b86122">
+  <img alt="Auditoria R0–R13" src="https://img.shields.io/badge/auditoria-R0%E2%80%93R13-b86122">
+  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-287b66">
   <img alt="Alpha" src="https://img.shields.io/badge/status-alpha-9b453c">
 </p>
 
@@ -29,12 +32,22 @@
 </p>
 
 <p align="center">
-  <a href="#início-rápido">Início rápido</a> · <a href="#compatibilidade">Compatibilidade</a> · <a href="#raciocínio-adaptativo">Raciocínio</a> · <a href="#auditoria-modal">Auditoria</a> · <a href="#operação">Operação</a> · <a href="#referência">Referência</a>
+  <a href="#por-que-existe">Por quê</a> · <a href="#início-rápido">Início rápido</a> · <a href="#compatibilidade">Compatibilidade</a> · <a href="#como-o-aboio-pensa">Como pensa</a> · <a href="#raciocínio-adaptativo">Raciocínio</a> · <a href="#auditoria-modal">Auditoria</a> · <a href="#a-lógica-em-diagramas">Diagramas</a> · <a href="#o-vigia-trabalhar-com-você-off">Vigia</a> · <a href="#garantias">Garantias</a> · <a href="#referência">Referência</a>
 </p>
 
 **Aboio** é uma CLI em Python para coordenar agentes de conteúdo e gestão. Você descreve um fluxo em TOML, declara o que cada passo exige e entrega, e escolhe o programa que executa os prompts. A fila guarda o estado em disco e pode retomar o trabalho pelo agendador.
 
 > No sertão brasileiro, *aboio* é o canto com que o vaqueiro conduz a boiada. Aqui, quem conduz os agentes é o fluxo.
+
+## Por que existe
+
+Operação de conteúdo e gestão com agentes costuma falhar de três jeitos, e nenhum deles é o modelo escrevendo mal:
+
+1. **A brecha no caminho torto.** O fluxo feliz tem revisão, mas existe um atalho (retrabalho, pressa, ramo esquecido) que chega à publicação sem ela.
+2. **A premissa invisível.** "O público está no Instagram", "os números da semana estão certos". Ninguém escreveu, ninguém testou, e o plano inteiro está em cima dela.
+3. **O agente sozinho.** Você sai, o agente continua, e ou para sem avisar ou faz o que não devia: publica, gira em laço a noite toda, ou roda numa máquina que mudou sem ninguém ver.
+
+O Aboio ataca os três: **prova** o fluxo antes de rodar, **declara** cada crença com o peso certo e **vigia** a execução, avisando quando precisa de você.
 
 ## Início rápido
 
@@ -100,6 +113,51 @@ O executor deve devolver o texto final em UTF-8 em `stdout`, enviar diagnóstico
 
 </details>
 
+## Como o aboio pensa
+
+<p align="center">
+  <img src="assets/crencas.svg" width="88%" alt="Camadas de crença: dogma, axioma, teorema, hipótese, evidência e suposição">
+</p>
+
+Todo fluxo carrega crenças. O Aboio obriga a dizer **de que tipo** cada uma é, porque cada tipo muda de um jeito e falha de um jeito:
+
+| Camada | Exemplo | Quem muda | Se falhar |
+|---|---|---|---|
+| **Dogma** | Nada vai a público sem o seu ok | Só você, editando o TOML | O fluxo não inicia. Nem `--forcar` passa. |
+| **Axioma** | O público que compra está no Instagram | A evidência: o passo `testado_por` | A fila para, o fato sai da base e o aviso mostra o **raio de queda** |
+| **Teorema** | `peca_auditada` vale em todo caminho até `publicar` | Ninguém: o motor deriva | Vira brecha (R1) ou passo impossível (R2) |
+| **Hipótese** | Carrossel denso dá ≥ 2% de salvamento em 48 h | O número | Aciona o kill-switch; a retro propõe ajuste no fluxo |
+| **Evidência (K)** | Relatório com origem e período | É registro | Sem fonte, é rebaixada a suposição |
+| **Suposição** | Uma afirmação sem fonte | Ninguém assume sem marcar | O agente sinaliza `[suposição]` e o curral caça as não marcadas |
+
+**Dogma ou axioma?** O critério é o custo do erro, não a confiança. Se errar é irreversível, caro ou fere regra externa (conselho profissional, publicidade, proteção de dados, termos da plataforma), é dogma. Se é reversível e barato de detectar, é axioma: assuma para andar rápido, mas diga quem testa. Axioma sem teste vira dogma por preguiça, e o motor acusa (R11).
+
+### O ciclo de cada agente
+
+Cada agente recebe um prompt montado com as regras comuns, o papel, as crenças em vigor, as saídas anteriores e o contrato do passo, e segue sempre o mesmo ciclo:
+
+```mermaid
+flowchart LR
+    A["crenças +<br/>fatos garantidos"] --> B["mapeia variáveis<br/>□ ◇ O P K ¬K"]
+    B --> C{"viola<br/>dogma?"}
+    C -- sim --> X["BLOQUEIO"]
+    C -- não --> D["entrega mínima<br/>completa"]
+    D --> E["testa axiomas<br/>MANTIDO / REFUTADO"]
+    E --> F["verifica riscos<br/>OK / FALHA"]
+    F --> G["fatos entregues"]
+```
+
+O mapeamento vem **antes** da produção de propósito: quem começa escrevendo defende o que escreveu, e quem começa listando premissas ainda consegue mudar de ideia.
+
+| Variável | Pergunta que o agente responde antes de produzir |
+|---|---|
+| **□ necessário** | O que precisa ser verdade para este passo dar certo? |
+| **◇ possível falha** | O que pode dar errado, mesmo improvável? |
+| **O obrigatório** | Que regra externa se aplica? |
+| **P permitido** | O que posso fazer sozinho, sem aprovação? |
+| **K evidência** | O que sei com fonte e o que é `[suposição]`? |
+| **¬K ponto cego** | O que ninguém no fluxo está olhando? |
+
 ## Raciocínio adaptativo
 
 A **axiologia** aparece em duas decisões. Dogmas excluem caminhos proibidos. Entre as opções admissíveis, `prioridades` diz ao agente o que privilegiar. No plano semanal, a confiabilidade dos dados vem antes do impacto no gargalo e do custo de execução. Essa ordem orienta o modelo. A auditoria verifica os dogmas declarados.
@@ -156,54 +214,81 @@ A aprovação pode estar garantida em todos os caminhos (**□**), enquanto a re
 
 O motor calcula a interseção e a união dos fatos dos predecessores até atingir um ponto fixo. A análise cobre a estrutura declarada. A veracidade das fontes e a qualidade do conteúdo continuam dependendo de revisão.
 
-<details>
-<summary><strong>Camadas de crença e memória indutiva</strong></summary>
+### Os caminhos lógicos
 
-![Camadas de crença](assets/crencas.svg)
+O motor e os agentes usam poucas formas de inferência, cada uma num lugar. A versão longa, com o rastro completo de um carrossel, está em [docs/pensamento.md](docs/pensamento.md).
 
-| Camada | Exemplo | Tratamento |
+**Modus ponens: andar.** Um passo só roda quando cada proposição que ele `requer` está na base de fatos. Nada roda "porque parece pronto".
+
+**□ e ◇: achar a brecha.** No diagrama acima, em `publicar` vale ◇peca_auditada (pelo ramo da revisão) mas não □peca_auditada (o atalho não passa por ela). Logo ◇¬peca_auditada: **existe um futuro em que se publica sem auditoria.** Como □ é interseção e ◇ é união por ponto fixo, ciclos também fecham.
+
+**Deôntica: o que é obrigatório.** O(aprovado_humano) antes de todo efeito externo, F(externo ∧ offline). A checagem usa □: o obrigatório tem de valer em todo caminho, não só no feliz.
+
+**Epistêmica: quem sabe.** ◇r ∧ ¬K(r) é **ponto cego**: o risco pode acontecer e nenhum passo o verifica. K(r) só depois de publicar é **verificação tardia**: não é revisão, é autópsia.
+
+**Modus tollens em cadeia: recuar.** Se um axioma cai, tudo que dependia dele perde a base. O motor calcula o **raio de queda** antes de rodar (para você ver quais premissas seguram mais peso) e durante (para dizer exatamente o que parou):
+
+```text
+AXIOMA A1: REFUTADO público migrou para o TikTok
+→ BLOQUEIO: axioma refutado (A1); caem: curral, design, estrategia, metricas, pesquisa, portao, publicar, roteiro
+```
+
+**Abdução e redução ao absurdo: o curral.** O auditor assume que a peça foi publicada **e deu errado**, procura o caminho mais curto até isso e propõe a variável escondida que ninguém pôs no fluxo. Protocolo em [docs/curral.md](docs/curral.md).
+
+### A lógica em diagramas
+
+<table>
+<tr>
+<td width="50%"><img src="assets/kripke.svg" alt="O fluxo como modelo de Kripke"><br><sub><b>Kripke.</b> Um passo vira um mundo por caminho; □ pergunta "em todos?", ◇ "em algum?".</sub></td>
+<td width="50%"><img src="assets/tabela-verdade.svg" alt="Tabela-verdade de necessário e possível"><br><sub><b>Tabela-verdade.</b> □ é ∧ dos antecessores, ◇ é ∨: garantido, brecha ou impossível.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/ponto-fixo.svg" alt="Ponto fixo num fluxo com laço"><br><sub><b>Ponto fixo.</b> Como o motor fecha laços: □ encolhe, ◇ cresce, até nada mudar.</sub></td>
+<td width="50%"><img src="assets/quadrado-deontico.svg" alt="Quadrado deôntico"><br><sub><b>Quadrado deôntico.</b> Obrigatório, proibido, permitido e "pode deixar", com onde cada um mora.</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="assets/raio-de-queda.svg" alt="Raio de queda por modus tollens"><br><sub><b>Raio de queda.</b> Axioma refutado derruba em cadeia tudo que dependia dele, e mostra qual premissa testar primeiro.</sub></td>
+</tr>
+</table>
+
+### Dedução, indução e abdução
+
+| Método | No Aboio | Formalizado? |
 |---|---|---|
-| Dogma | Publicar exige aprovação | Uma violação bloqueia o início mesmo com `--forcar`. |
-| Axioma | O público está no Instagram | O passo `testado_por` pode refutar a premissa. A fila pausa, remove o fato e lista os passos afetados. |
-| Teorema | Todos os caminhos passam pela revisão | O motor deriva a propriedade do grafo. |
-| Hipótese | Um carrossel denso atinge 2% de salvamentos em 48 h | O analista compara a métrica com a meta. |
-| Evidência | Relatório com origem e período | O agente deve citar a fonte. |
-| Suposição | Uma afirmação sem fonte | O agente deve sinalizar a lacuna. |
+| **Dedução** | modus ponens, □/◇ por ponto fixo, deôntica, modus tollens, redução ao absurdo | ✅ no código |
+| **Abdução** | variável escondida e pré-mortem do auditor; `abducao` no roteador de métodos | 🟡 no método do agente |
+| **Indução** | memória de todos os testes de axioma e risco; confiança por Laplace com decaimento; R12, R13 e prioridade de teste | ✅ no código |
 
-A [memória](aboio/inducao.py) registra vereditos em `estado/memoria.jsonl`. A confiança usa suavização de Laplace com meia-vida de 60 dias. A prioridade de teste multiplica o número de passos afetados por `1 − confiança`. Um histórico favorável nunca transforma uma premissa em dogma automaticamente.
+A [memória](aboio/inducao.py) fecha o ciclo: a cada execução, todo `AXIOMA …: MANTIDO/REFUTADO` e `RISCO …: OK/FALHA` vira um caso em `estado/memoria.jsonl`. A confiança usa suavização de Laplace com meia-vida de 60 dias. A auditoria passa a dizer qual premissa está frágil, qual risco virou padrão e **qual axioma testar primeiro** (raio de queda × `1 − confiança`):
 
-</details>
+```text
+| Axioma | Casos | Mantido / refutado | Confiança | Raio | Prioridade | Veredito    |
+| A2     | 4     | 1 / 3              | 0.32      | 7    | 4.8        | frágil      |
+| A1     | 6     | 6 / 0              | 0.85      | 8    | 1.2        | consolidado |
+```
 
-<details>
-<summary><strong>Regras de auditoria e diagramas</strong></summary>
+A indução nunca promove nada a dogma sozinha: dogma depende do custo do erro, não da frequência do acerto.
 
-| Regra | O que detecta |
-|---|---|
-| R0 | Passo inalcançável |
-| R1 / R2 | Requisito ausente em algum caminho ou impossível em todos |
-| R3 | Objetivo ausente ao fim de um caminho |
-| R5 | Nenhum passo verifica o risco |
-| R6 | Efeito externo sem aprovação garantida ou permitido em modo ausente |
-| R7 | Violação de regra ou dogma declarado |
-| R8 | Ciclo sem saída alcançável |
-| R9 | Caminho até um efeito externo sem verificação do risco |
-| R10 | Fato produzido e nunca usado |
-| R11 | Premissa sem teste alcançável |
-| R12 / R13 | Premissas frágeis ou consolidadas e riscos recorrentes |
+### As regras da auditoria
 
-Achados altos impedem o início normal. Os dogmas de R6, R7 e R8 continuam valendo com `--forcar`. Uma verificação declarada no próprio passo conta para R9. Para evitar um efeito irreversível, faça a checagem **antes** de executá-lo.
+| Regra | Fórmula | Pega | Dogma? |
+|---|---|---|---|
+| R0 inalcançável | ¬◇alcança(s) | passo que nenhum caminho alcança | |
+| R1 brecha | ◇¬p em s | um ramo chega sem o requisito | |
+| R2 impossível | ¬◇p em s | requisito que ninguém produz | |
+| R3 objetivo | ¬□(fim → g) | fluxo pode acabar sem o objetivo | |
+| R5 ponto cego | ◇r ∧ ¬K(r) | risco que ninguém verifica | |
+| R6 deôntico | O(aprovado_humano) | externo sem o seu ok | ✅ |
+| R6 offline | □(offline → ¬externo) | agente sozinho publicando | ✅ |
+| R7 dogma / regra | □(se → antes) | crença declarada violada | ✅ / — |
+| R8 laço | □◇laço ∧ ¬◇fim | laço sem saída | ✅ |
+| R9 tardia | ◇(externo ∧ ¬K(r)) | ramo que chega ao efeito sem verificar o risco | |
+| R10 desperdício | p ∧ ¬◇uso(p) | produção que ninguém usa | |
+| R11 axioma | □a ∧ ¬◇teste(a) | premissa sem teste | |
+| R12 indução | P(a) da memória | axioma frágil ou consolidado | |
+| R13 recorrente | P(r) da memória | risco que virou padrão | |
 
-![Mundos possíveis e caminhos de publicação](assets/kripke.svg)
-
-![Interseção e união de fatos](assets/tabela-verdade.svg)
-
-![Ponto fixo em um ciclo](assets/ponto-fixo.svg)
-
-![Obrigações, proibições e permissões](assets/quadrado-deontico.svg)
-
-![Raio de queda de uma premissa refutada](assets/raio-de-queda.svg)
-
-</details>
+Achados altos impedem o início normal. Os dogmas de R6, R7 e R8 continuam valendo com `--forcar`. Uma verificação declarada no próprio passo conta para R9. Para evitar um efeito irreversível, faça a checagem **antes** de executá-lo. Tabela completa em [docs/logica-modal.md](docs/logica-modal.md).
 
 ## Operação
 
@@ -215,6 +300,30 @@ Achados altos impedem o início normal. Os dogmas de R6, R7 e R8 continuam valen
 | [Revisão de gestão](fluxos/revisao-semanal-gestao.toml) | Diagnóstico, riscos e plano de até três frentes para decisão humana | Adaptativo |
 | [Radar de tendências](fluxos/radar-tendencias.toml) | Oportunidades auditadas para você escolher | Histórico completo por passo, com corte |
 | [Máquina vigiada](fluxos/maquina-vigiada.toml) | Compara o Windows com uma referência local pelo [LazaScope](https://github.com/kimineechan/LazaScope) e revisa as mudanças | Comando e auditor |
+
+| Fluxo | Dogma | Axiomas testados |
+|---|---|---|
+| Carrossel semanal | D1: nada publicado sem aprovação, fonte e peça auditada | A1 público no Instagram · A2 conteúdo denso gera salvamento |
+| Revisão de gestão | D1: nenhum plano sem riscos mapeados | A1 os números são confiáveis |
+| Radar de tendências | só os embutidos | A1 30 dias bastam |
+| Máquina vigiada | D1: sem retrato da máquina, sem liberação | A1 o retrato base é confiável |
+
+Para ver a auditoria pegando falhas, rode o [exemplo com brechas](fluxos/exemplos/com-brechas.toml).
+
+### Agentes
+
+| Agente | Faz | Ferramentas públicas |
+|---|---|---|
+| [pesquisador](agentes/pesquisador.md) | O que está acontecendo, com fonte | last30days, jev-social, instagram-skills, instagram-scraper, sharp-search |
+| [estrategista](agentes/estrategista.md) | Tese, hipótese, kill-switch, pauta | métodos do roteador + suas skills |
+| [roteirista](agentes/roteirista.md) | A peça no tom da marca | `ig-*` das instagram-skills |
+| [designer](agentes/designer.md) | A arte sem cara de IA | Impeccable |
+| [auditor](agentes/auditor.md) | O curral: brechas, pontos cegos, pré-mortem | [protocolo do curral](docs/curral.md) |
+| [publicador](agentes/publicador.md) | Exatamente o aprovado, nada além | Publora |
+| [analista](agentes/analista.md) | Métrica, veredito, retro em TOML | Publora, ig-audience-insights |
+| [ferramenta](agentes/ferramenta.md) | Passo determinístico, sem modelo | `comando` do passo (ex.: lazascope-cli) |
+
+Suas skills privadas e regras de marca ficam em `agentes/local/<papel>.md`, fora do git. A fila junta esse arquivo ao papel público no prompt ([como funciona](agentes/LOCAL.md)).
 
 ### Ensaiar sem modelo
 
@@ -247,6 +356,60 @@ Em produção, use a configuração local e confira as permissões das ferrament
 A fila mantém `estado.json`, `prompts/` e `saidas/` por execução. Um agendador pode chamar `retomar --off` sem manter um modelo ativo entre rodadas. `offline = true` significa que o passo pode rodar sem o operador. Ele ainda pode precisar de rede. Os [avisos](aboio/aviso.py) aceitam Windows, ntfy, Telegram e webhook.
 
 **Quando a fila para.** `BLOQUEIO:`, `RISCO nome: FALHA` e `AXIOMA A1: REFUTADO` suspendem o avanço. Em modo adaptativo com executor real, a falta de veredito obrigatório também bloqueia. Se o responsável pelo teste refutar um axioma, revise a premissa e inicie uma nova execução.
+
+### O vigia: trabalhar com você off
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant T as Agendador (30 min)
+    participant F as Fila
+    participant A as Agente
+    participant V as Você
+    T->>F: retomar --off
+    F->>F: lock · passos prontos e offline
+    F->>A: prompt do passo
+    A-->>F: entrega + MANTIDO/REFUTADO + RISCO OK/FALHA
+    alt tudo ok
+        F->>F: grava fatos · segue
+    else bloqueio, axioma refutado ou portão humano
+        F->>V: aviso (toast · celular)
+        V->>F: aboio aprovar / reabrir
+    end
+    Note over F,V: efeito externo nunca roda com você off (dogma)
+```
+
+- **Sem gastar token esperando.** Nada fica acordado: o agendador acorda a fila, ela roda o que está pronto e dorme. A ideia vem do [sleepy-agent](https://github.com/Shadow-Alex/sleepy-agent), levada para Windows e para qualquer CLI.
+- **Espera programada.** `apos_h = 48` faz o analista ler as métricas dois dias depois de publicar, sem ninguém lembrar.
+- **Disciplina [ponytail](https://github.com/DietrichGebert/ponytail).** Todo agente entrega a menor coisa completa: sem extra, sem reescrever o colega.
+- **Máquina vigiada.** Antes de deixar agentes sozinhos, o fluxo `maquina-vigiada` usa o [LazaScope](https://github.com/kimineechan/LazaScope), só leitura, para comparar a máquina com um retrato base: o que passou a iniciar sozinho, o que conecta e que proteção caiu.
+
+### Ciclo de vida de um passo
+
+```mermaid
+stateDiagram-v2
+    [*] --> pendente
+    pendente --> rodando: requer ⊆ fatos
+    pendente --> aguardando_humano: agente = humano, ou você off e passo não-offline
+    rodando --> feito: saída ok
+    rodando --> aguardando_humano: BLOQUEIO · RISCO FALHA · AXIOMA REFUTADO
+    rodando --> pendente: falha técnica (nova tentativa)
+    rodando --> falhou: tentativas esgotadas
+    aguardando_humano --> feito: aboio aprovar
+    aguardando_humano --> pendente: aboio reabrir
+    pendente --> pulado: nenhum caminho chegou
+    feito --> [*]
+```
+
+## Garantias
+
+- **Nada externo com você off.** Dogma embutido: o fluxo não inicia se o desenho permitir, e a fila para no portão.
+- **Toda premissa tem dono.** Axioma sem teste aparece no relatório (R11), e axioma refutado para a fila com o raio de queda.
+- **Aprende entre execuções.** A memória indutiva acusa premissa frágil (R12) e risco recorrente (R13) e ordena os testes por prioridade.
+- **Todo bloqueio avisa.** `BLOQUEIO:`, `RISCO ...: FALHA` e `AXIOMA ...: REFUTADO` param o passo e mandam aviso.
+- **Um vigia por vez.** Lock em disco, novas tentativas com espera e desistência registrada.
+- **Estado legível.** `estado/<execucao>/estado.json`, `prompts/` e `saidas/`, com histórico de cada evento.
+- **Só biblioteca padrão.** Python 3.11+, sem `pip install`.
 
 ## Referência
 
@@ -322,7 +485,44 @@ flowchart TD
     M --> A
 ```
 
+As três fases em detalhe:
+
+```mermaid
+flowchart TB
+    subgraph prova["1 · Prova (antes de rodar)"]
+        TOML["fluxos/*.toml<br/>passos · dogmas · axiomas"] --> MOTOR["modal.py · dedução<br/>□ ◇ por ponto fixo · R0–R11"]
+        MEM["inducao.py · indução<br/>memoria.jsonl · R12–R13"] --> REL
+        MOTOR --> REL["relatório<br/>brechas · raio de queda · prioridade de teste"]
+    end
+    subgraph execucao["2 · Execução (fila em disco)"]
+        FILA["fila.py<br/>estado.json por execução"] --> PROMPT["raciocinio.py + prompt<br/>_base + papel + local + crenças + fontes"]
+        PROMPT --> RUNNER["executor local<br/>Claude · Codex · Kimi · Antigravity · OpenCode"]
+        RUNNER --> FILA
+    end
+    subgraph vigia["3 · Vigia (você off)"]
+        AGENDA["Agendador de Tarefas<br/>retomar --off"] --> FILA
+        FILA --> AVISO["aviso.py<br/>toast · ntfy · Telegram · webhook"]
+    end
+    MOTOR -- "recusa se dogma violado" --> FILA
+    FILA -- "MANTIDO/REFUTADO · OK/FALHA" --> MEM
+    AVISO --> VOCE(("você"))
+    VOCE -- "aprovar · reabrir" --> FILA
+```
+
 O [núcleo](aboio/) usa apenas a biblioteca padrão. Os [oito papéis](agentes/) compartilham [regras comuns](agentes/_base.md). Ferramentas citadas nos fluxos, como Publora e LazaScope, precisam estar disponíveis no ambiente do executor. Rode `python -m unittest discover -s tests` para verificar a instalação.
+
+### Estrutura
+
+```text
+aboio/       CLI · modal.py (dedução) · inducao.py (indução) · raciocinio.py (métodos e fontes) · fila.py (vigia) · aviso.py
+agentes/     _base.md + 8 papéis · local/ (suas skills e regras, fora do git)
+fluxos/      4 fluxos reais + exemplos/com-brechas.toml
+skills/      skill "aboio" para Claude Code, Codex e Antigravity
+docs/        pensamento.md · raciocinio.md · curral.md · logica-modal.md · integracoes.md
+benchmarks/  contexto.py (tamanho dos prompts)
+assets/      banner, diagramas (en/ em inglês) e ícones
+tests/       45 testes  (python -m unittest discover -s tests)
+```
 
 **Documentação** · [Raciocínio adaptativo](docs/raciocinio.md) · [Crenças e inferências](docs/pensamento.md) · [Regras modais](docs/logica-modal.md) · [Protocolo de revisão](docs/curral.md) · [Integrações](docs/integracoes.md) · [Skill do Aboio](skills/aboio/SKILL.md)
 
@@ -331,3 +531,7 @@ O [núcleo](aboio/) usa apenas a biblioteca padrão. Os [oito papéis](agentes/)
 [last30days-skill](https://github.com/mvanhorn/last30days-skill) · [jev-social](https://github.com/socai-io/jev-social) · [instagram-skills](https://github.com/sergebulaev/instagram-skills) · [instagram-scraper](https://github.com/drawrowfly/instagram-scraper) · [Impeccable](https://github.com/pbakaus/impeccable) · [sleepy-agent](https://github.com/Shadow-Alex/sleepy-agent) · [ponytail](https://github.com/DietrichGebert/ponytail) · [LazaScope](https://github.com/kimineechan/LazaScope) · [herdr-jev](https://github.com/flaviomartil/herdr-jev).
 
 Ícones das badges por [LobeHub](https://github.com/lobehub/lobe-icons), sob [licença MIT](assets/badges/LICENSE). As marcas pertencem aos respectivos titulares.
+
+### Licença
+
+[MIT](LICENSE) © 2026 Giovanne Martil.
