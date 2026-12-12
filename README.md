@@ -14,7 +14,7 @@
 <p align="center">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=white">
   <img alt="Sem dependências externas no núcleo" src="https://img.shields.io/badge/depend%C3%AAncias-zero-287b66">
-  <img alt="44 testes" src="https://img.shields.io/badge/testes-44-287b66">
+  <img alt="45 testes" src="https://img.shields.io/badge/testes-45-287b66">
   <img alt="13 métodos" src="https://img.shields.io/badge/m%C3%A9todos-13-b86122">
   <img alt="Alpha" src="https://img.shields.io/badge/status-alpha-9b453c">
 </p>
